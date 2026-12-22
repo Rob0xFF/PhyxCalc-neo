@@ -1,0 +1,6 @@
+BuildSettings/Local.xcconfig
+Project/**/xcuserdata/
+Project/**/*.xcuserstate
+build/
+dist/
+.DS_Store

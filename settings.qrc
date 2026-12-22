@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/settings">
+        <file alias="grammar">settings/grammar.txt</file>
+    </qresource>
+    <qresource prefix="/">
+        <file>settings/symbols.txt</file>
+        <file>settings/definitions.txt</file>
+    </qresource>
+</RCC>

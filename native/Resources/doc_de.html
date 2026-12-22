@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PhyxCalc neo – Hilfe</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 15px -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.55; margin: 32px auto; padding: 0 28px; max-width: 850px; color: CanvasText; background: Canvas; }
+a { color: LinkText; }
+pre { overflow-wrap: anywhere; white-space: pre-wrap; }
+h1 { font-size: 22pt; margin-bottom: 8px; }
+h2 { font-size: 15pt; margin-top: 24px; }
+h3 { font-size: 12pt; margin-top: 16px; }
+p, li { margin-top: 6px; margin-bottom: 6px; }
+pre, code { font-family: Menlo; }
+pre { margin-left: 12px; margin-top: 10px; margin-bottom: 10px; }
+th { text-align: left; }
+</style>
+</head>
+<body>
+<h1>PhyxCalc neo</h1>
+<p>Rechne mit Zahlen, physikalischen Einheiten, Variablen und komplexen Werten. Deine Rechnungen bleiben als bearbeitbares Textdokument erhalten.</p>
+<p><a href="#start">Oberfläche</a> · <a href="#documents">Dokumente</a> · <a href="#syntax">Eingabesyntax</a> · <a href="#math">Mathematik</a> · <a href="#units">Einheiten</a> · <a href="#variables">Variablen</a> · <a href="#lists">Listen</a> · <a href="#bases">Zahlenbasen</a> · <a href="#plots">Diagramme</a> · <a href="#latex">LaTeX-Export</a> · <a href="#settings">Einstellungen</a> · <a href="#credits">Mitwirkende</a></p>
+
+<h2><a name="start"></a>1. Modern und Klassisch</h2>
+<p>Im Menü <b>Ansicht</b> wechselst du zwischen <b>Modern</b> und <b>Klassisch</b>. Beide Ansichten verwenden im selben Dokument denselben Text, dieselben Variablen und denselben Rechenkern. Beim Umschalten geht die laufende Arbeit nicht verloren.</p>
+<p><b>Modern:</b> Gib einen Ausdruck in das Eingabefeld ein und drücke <b>Enter</b> oder <b>Berechnen</b>. Der Verlauf zeigt Eingaben und Ergebnisse auf Karten. <b>Übernehmen</b> lädt eine frühere Eingabe erneut ins Eingabefeld; <b>Kopieren</b> kopiert die Ausgabe. Symboltasten fügen beispielsweise <code>²</code>, <code>°</code> oder <code>-&gt;</code> ein. Das Eingabefeld bleibt immer unter dem Verlauf. Unter <b>Ansicht → Übersicht</b> blendest du die Seitenleiste ein oder aus.</p>
+<p><b>Klassisch:</b> Bearbeite Eingaben direkt im Text. <b>Enter</b> berechnet die aktuelle Zeile; das Ergebnis erscheint darunter mit <code>=</code>. Bereits vorhandene Ergebniszeilen werden aktualisiert. <b>Umschalt+Enter</b> fügt in beiden Ansichten eine neue Eingabezeile ein, ohne zu rechnen. Im klassischen Editor berechnet <b>Ctrl+Enter</b> die Zeile, ohne den Cursor weiterzusetzen.</p>
+<pre>20m/s -&gt; km/h</pre>
+<p>Ergebnis: <code>72km/h</code>. Die Werkzeugübersicht bietet weitere Einheiten, Konstanten, Funktionen und vorhandene Variablen.</p>
+
+<h2><a name="documents"></a>2. Dokumente und Arbeitsablauf</h2>
+<p>Mit <b>Neu</b>, <b>Öffnen</b> und <b>Sichern</b> verwaltest du Textdateien (<code>.txt</code>). Ein Dokument kann mehrere Rechnungen, Definitionen und Kommentare enthalten. Jeder Dokumentreiter hat seine eigenen Rechenvariablen. Beide Darstellungen speichern dasselbe Textformat, einschließlich der sichtbaren Ergebnisse.</p>
+<p>Nach Änderungen an früheren Zeilen berechnest du das Dokument mit <b>Alles neu berechnen</b> erneut. Definitionen müssen vor den Rechnungen stehen, die sie verwenden. Ein gespeichertes Ergebnis ist Text; erneutes Berechnen aktualisiert es aus den Eingaben.</p>
+<p><code>//</code> beginnt einen Kommentar bis zum Zeilenende; <code>/* … */</code> umschließt einen mehrzeiligen Kommentar.</p>
+
+<h2><a name="syntax"></a>3. Dezimalzeichen und Argumente</h2>
+<p>Komma und Punkt sind Dezimalzeichen: <code>1,5</code> und <code>1.5</code> bezeichnen denselben Wert. Tausendertrennzeichen werden nicht verwendet: <code>1,234</code> ist eine Dezimalzahl. Wissenschaftliche Schreibweise ist möglich, etwa <code>1e-3</code>.</p>
+<p>Ein Komma kann auch Funktionsargumente trennen. <code>max(1,2)</code> vergleicht 1 und 2. <code>max(1,5,2,5)</code> vergleicht die Dezimalzahlen 1,5 und 2,5. <code>max(1,2,3)</code> ist mehrdeutig und wird abgewiesen. Ein Semikolon trennt Argumente eindeutig:</p>
+<pre>max(1,5;2,25)</pre>
+<p>Ergebnis: <code>2,25</code>. Außerhalb von Klammern trennt das Semikolon aufeinanderfolgende Anweisungen:</p>
+<pre>a=1,5;b=2,25;a+b</pre>
+<p>Ergebnis: <code>3,75</code>. Verwende Klammern und ausdrücklich geschriebene Multiplikationszeichen, wenn eine Kurzschreibweise unklar ist.</p>
+
+<p>Pro Zeile darf genau eine Rechnung ein Ergebnis ausgeben. Du kannst ihr mehrere Zuweisungen voranstellen. Für zwei Ergebnisse verwendest du zwei Zeilen.</p>
+<p>Ein Leerzeichen zwischen Zahlen bedeutet Multiplikation. So ergibt <code>12 3</code> den Wert 36. Schreibe <code>sin(pi)</code> ohne Leerzeichen nach dem Funktionsnamen. Bei <code>2pi^2</code> wird zuerst π quadriert.</p>
+
+<h2><a name="math"></a>4. Operatoren und Funktionen</h2>
+<table width="100%" cellpadding="6" cellspacing="0">
+<tr><th>Schreibweise</th><th>Bedeutung</th></tr>
+<tr><td><code>+ - * /</code></td><td>Addition, Subtraktion, Multiplikation, Division</td></tr>
+<tr><td><code>^ ² ³ !</code></td><td>Potenz, Quadrat, Kubus, Fakultät</td></tr>
+<tr><td><code>(…)</code></td><td>Gruppierung; <code>2(3+4)</code> ergibt 14</td></tr>
+<tr><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td>Vergleiche; wahr ist 1, falsch ist 0</td></tr>
+<tr><td><code>mod</code></td><td>Ganzzahliger Rest, z. B. <code>6 mod 4</code></td></tr>
+<tr><td><code>&amp; | ^^ ~ &lt;&lt; &gt;&gt;</code></td><td>Bitoperationen auf dimensionslosen ganzen Zahlen</td></tr>
+</table>
+<p><b>Bindung beachten:</b> <code>-2^2</code> ergibt −4, <code>(-2)^2</code> ergibt 4. Potenzen werden von links ausgewertet: <code>2^3^2</code> ergibt 64; <code>2^(3^2)</code> ergibt 512. Die Fakultät nach einer Potenz erfasst deren Ergebnis: <code>2^3!</code> ergibt 40320. Schreibe <code>2^(3!)</code>, wenn der Exponent die Fakultät sein soll.</p>
+<p>Häufige Funktionen: <code>sqrt(x)</code>, <code>abs(x)</code>, <code>exp(x)</code>, <code>ln(x)</code>, <code>log10(x)</code>, <code>log2(x)</code>, <code>min(a;b)</code>, <code>max(a;b)</code>, <code>avg(a;b)</code>, <code>int(x)</code>, <code>floor(x)</code>, <code>ceil(x)</code> und <code>round(x)</code>. <code>root3(27)</code> ergibt 3; <code>logn(10;100)</code> ergibt 2.</p>
+<p><code>sin</code>, <code>cos</code> und <code>tan</code> rechnen im Bogenmaß; <code>sin(30°)</code> ergibt 0,5. <code>pi</code> ist die Kreiszahl. Für komplexe Zahlen verwende <code>i</code>: <code>sqrt(-1)</code> ergibt <code>i</code>, <code>abs(3+4i)</code> ergibt 5. <code>re</code>, <code>im</code>, <code>conj</code> und <code>arg</code> liefern Realteil, Imaginärteil, Konjugierte und Argument.</p>
+
+<h2><a name="units"></a>5. Einheiten und Umrechnung</h2>
+<p>Schreibe eine Einheit direkt an die Zahl: <code>2kg</code>, <code>20m/s</code>, <code>9,81m/s^2</code>. Vorsätze wie <code>k</code>, <code>m</code> und <code>µ</code> sind bei passenden Einheiten möglich. Groß- und Kleinschreibung sind bei Namen und Einheiten relevant.</p>
+<p><b>Einheitensuffixe:</b> Alle Einheiten rechts vom Schrägstrich gehören zum Nenner. <code>1J/mol*K</code> bedeutet <code>1J/(mol*K)</code>. Normale Zahlenarithmetik bleibt linksassoziativ: <code>6/2*3</code> ergibt 9. Einheiten mit unterschiedlichen Dimensionen lassen sich nicht addieren; <code>1m+1s</code> ist ein Fehler.</p>
+<table width="100%" cellpadding="6" cellspacing="0">
+<tr><th>Eingabe</th><th>Ergebnis oder Wirkung</th></tr>
+<tr><td><code>20m/s -&gt; km/h</code></td><td><code>72km/h</code></td></tr>
+<tr><td><code>1cm -&gt; []</code></td><td><code>0,01m</code>, Ausgabe in Basiseinheiten</td></tr>
+<tr><td><code>22 -&gt; 4.4</code></td><td><code>5*4.4</code>, Darstellung als Vielfaches des Ziels</td></tr>
+<tr><td><code>1m -&gt; s</code></td><td><code>1s*1m/s</code>; eine Korrekturdimension erhält den ursprünglichen Wert</td></tr>
+</table>
+<p>Eine eigene Einheit definierst du beispielsweise mit <code>unitTest=[2m]</code>; anschließend ergibt <code>3unitTest-&gt;m</code> den Wert <code>6m</code>. Ein bloßer Vorsatz mit Punkt ist ein Zahlenfaktor: <code>5k.</code> ergibt 5000.</p>
+
+<p><b>Dauerhaft eigene Einheiten anlegen:</b> Öffne <b>Werkzeuge → Eigene Einheiten …</b> oder die gleichnamige Schaltfläche unter <b>Übersicht → Einheiten</b>. Trage ein Symbol und den Wert einer Einheit ein, zum Beispiel <code>smoot</code> mit der Definition <code>1,7018m</code>. Ein Name ist optional. Nach dem Hinzufügen ist die Einheit in allen Dokumenten verfügbar und bleibt beim nächsten App-Start erhalten. Bereits belegte Symbole und ungültige Definitionen werden abgewiesen. Über die Texteingabe definierte Einheiten gelten weiterhin für das jeweilige Dokument.</p>
+
+<p>Einheiten haben ganzzahlige Exponenten. Für eine gebrochene Potenz klammere die Größe ein, etwa <code>(4m)^0,5</code>.</p>
+<p>Temperaturen in °C und °F werden vor dem Rechnen in Kelvin umgerechnet. <code>10°C-5°C</code> ergibt <code>5K</code>. Mit <code>293,15K-&gt;°C</code> erhältst du <code>20°C</code>.</p>
+<p>Mit <code>zz@k=[]</code> legst du eine Basiseinheit mit dem Vorzugsvorsatz k an. <code>zz=</code> löscht die Definition im Dokument. Haben eine Variable und eine Einheit denselben Namen, wird zuerst die Variable gelöscht.</p>
+
+<h2><a name="variables"></a>6. Variablen, Konstanten und eigene Funktionen</h2>
+<pre>mass=2kg
+speed=3m/s
+mass*speed^2/2</pre>
+<p>Die letzte Zeile ergibt <code>9J</code>. Zuweisungen legen Werte ab; sie brauchen keine eigene Ergebniszeile. <code>#</code> bezeichnet das letzte ausgegebene Rechenergebnis. Eine Konvertierung ändert dessen physikalischen Wert nicht.</p>
+<pre>square(x)=x^2
+square(3)</pre>
+<p>Ergebnis: 9. Mehrere Parameter sind möglich, etwa <code>energy(mass;speed)=mass*speed^2/2</code>. <code>x=</code> entfernt die Variable <code>x</code>; <code>square(0)=</code> entfernt die Funktion mit einem Parameter. Konstanten werden mit <code>name:=Wert</code> definiert und mit angehängtem Unterstrich gelesen, beispielsweise <code>gn_</code> für die hinterlegte Normalfallbeschleunigung.</p>
+<p>Wähle aussagekräftige Namen, die keine Einheit bezeichnen. So vermeidest du Konflikte zwischen einer Variablen und beispielsweise der Einheit <code>m</code>.</p>
+
+<h2><a name="lists"></a>7. Listenrechnung</h2>
+<p>Ein Operator am Zeilenende beginnt eine Liste. Gib die folgenden Werte jeweils auf einer eigenen Zeile ein:</p>
+<pre>12+
+4
+3
+5</pre>
+<p><b>Eine leere Eingabezeile schließt die Liste ab</b>; das Ergebnis ist 24. Im modernen Eingabefeld kannst du dafür nach dem letzten berechneten Wert noch einmal mit leerem Feld Enter drücken. Kommentare schließen eine Liste nicht ab. Auch <code>-</code>, <code>*</code> und <code>/</code> sind als Listenoperationen möglich.</p>
+
+<h2><a name="bases"></a>8. Andere Zahlenbasen</h2>
+<p>Ein Suffix gibt die Basis an: <code>FF_h</code> ist 255, <code>101_b</code> ist 5 und <code>77_o</code> ist 63. Statt <code>h</code>, <code>b</code> oder <code>o</code> kannst du eine Basis von 2 bis 36 angeben. Nachkommastellen sind möglich. <code>255-&gt;_h</code> liefert <code>ff_h</code>; <code>1,5-&gt;_2</code> liefert <code>1,1_2</code>. Die Schreibweisen <code>0xFF</code>, <code>0b101</code> und <code>0o77</code> für ganze Zahlen sind ebenfalls verfügbar.</p>
+
+<h2><a name="plots"></a>9. Diagramme</h2>
+<p>Der Diagrammdialog führt durch Ausdruck, Variable, Start, Ende und Abtastung. Er erzeugt eine Eingabe, die du berechnen kannst. Die Datensätze erscheinen im Diagrammfenster; dort lassen sich Darstellung, Achsen und Export einstellen.</p>
+<pre>data([x^2];x;-2;2;1)
+datalog([x];x;1;100;2)</pre>
+<p><code>data</code> verwendet eine <b>lineare Schrittweite</b>: im ersten Beispiel sind die X-Werte −2, −1, 0, 1, 2. Bei <code>datalog</code> ist der letzte Parameter die <b>Anzahl logarithmischer Intervalle</b>: im zweiten Beispiel sind die X-Werte 1, 10, 100. Ohne letzten Parameter werden 1000 Intervalle verwendet. Logarithmische Grenzen müssen positiv sein. Die Schrittweite muss positiv, die Intervallzahl eine positive ganze Zahl sein; das Ende darf nicht vor dem Start liegen.</p>
+
+<p>Öffne die Diagramme unter <b>Berechnung → Diagramm …</b>. Die Diagrammoptionen bearbeiten die Darstellung: Kurven, vier Achsen, Legende, Titel, Haupt- und Nebengitter sowie Marker. Jede Kurve kann einer horizontalen und einer vertikalen Achse zugeordnet werden. Achsen lassen sich automatisch oder mit eigenen Grenzen skalieren, logarithmisch darstellen und umkehren.</p>
+<p>Logarithmische Achsen benötigen positive Werte. Zoom und Export ändern keine berechneten Datensätze. Exportgröße und Auflösung bestimmen die Ausgabedatei; die Zahlen im Dokument bleiben unverändert.</p>
+<h2><a name="latex"></a>LaTeX-Export</h2>
+<p>Unter <b>Datei → LaTeX exportieren …</b> öffnest du die editierbare Codevorschau. Sie enthält Eingaben und vorhandene Ergebnisse des aktuellen Dokuments. Die Rechnung wird dabei nicht neu ausgeführt oder verändert.</p>
+<p>Du kannst den Code kopieren oder als <code>.tex</code>-Datei sichern. Wähle einen Formelausschnitt zum Einfügen in ein vorhandenes Dokument oder ein vollständiges LaTeX-Dokument. Für das Übersetzen einer vollständigen Datei verwende einen Unicode-fähigen LaTeX-Compiler wie LuaLaTeX oder XeLaTeX.</p>
+
+<h2><a name="settings"></a>10. Sprache und Ausgabe</h2>
+<p>Unter <b>Einstellungen → Sprache</b> stehen Deutsch und Englisch zur Wahl. Deutsch ist die Voreinstellung. Die Sprache der Oberfläche ändert weder Funktionsnamen noch die Rechensyntax.</p>
+<p>Die Zahlenausgabe kann das Dezimalzeichen <b>automatisch</b> aus der zuletzt eingegebenen Dezimalzahl übernehmen oder fest Komma beziehungsweise Punkt verwenden. Beide Zeichen bleiben als Eingabe gültig. Weitere Ausgabeoptionen steuern Stellenzahl, Zahlenformat, Bruchdarstellung, Einheitendarstellung und Vorsätze. Die sichtbare Stellenzahl begrenzt die Darstellung; Ergebnisse können gerundet erscheinen.</p>
+<p>Bei einem Fehler prüfe die markierte Stelle, Klammern, Argumenttrennzeichen und Dimensionen. Nach einer Korrektur kannst du die Eingabe erneut berechnen.</p>
+
+<h2><a name="credits"></a>11. Mitwirkende und Lizenzen</h2>
+<p>Unter <b>Hilfe → Mitwirkende und Lizenzen</b> findest du Autoren, Mitwirkende, verwendete Bibliotheken und vollständige Lizenztexte. Dort wird auch die Arbeit von Christian Schirm und Alexander Rössler gewürdigt.</p>
+<p><a href="#start">Zurück zum Anfang</a></p>
+</body>
+</html>
+

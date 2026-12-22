@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PhyxCalc neo – Help</title>
+<style>
+:root { color-scheme: light dark; }
+body { font: 15px -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.55; margin: 32px auto; padding: 0 28px; max-width: 850px; color: CanvasText; background: Canvas; }
+a { color: LinkText; }
+pre { overflow-wrap: anywhere; white-space: pre-wrap; }
+h1 { font-size: 22pt; margin-bottom: 8px; }
+h2 { font-size: 15pt; margin-top: 24px; }
+h3 { font-size: 12pt; margin-top: 16px; }
+p, li { margin-top: 6px; margin-bottom: 6px; }
+pre, code { font-family: Menlo; }
+pre { margin-left: 12px; margin-top: 10px; margin-bottom: 10px; }
+th { text-align: left; }
+</style>
+</head>
+<body>
+<h1>PhyxCalc neo</h1>
+<p>Calculate with numbers, physical units, variables and complex values. Your calculations remain available as an editable text document.</p>
+<p><a href="#start">Interface</a> · <a href="#documents">Documents</a> · <a href="#syntax">Input syntax</a> · <a href="#math">Mathematics</a> · <a href="#units">Units</a> · <a href="#variables">Variables</a> · <a href="#lists">Lists</a> · <a href="#bases">Number bases</a> · <a href="#plots">Plots</a> · <a href="#latex">LaTeX export</a> · <a href="#settings">Settings</a> · <a href="#credits">Credits</a></p>
+
+<h2><a name="start"></a>1. Modern and Classic</h2>
+<p>Use the <b>View</b> menu to switch between <b>Modern</b> and <b>Classic</b>. Both views share the same text, variables and calculation engine within a document. Switching views preserves your work.</p>
+<p><b>Modern:</b> Type an expression in the input field and press <b>Enter</b> or <b>Calculate</b>. The history shows inputs and results on cards. <b>Reuse</b> loads an earlier input back into the input field; <b>Copy</b> copies its output. Symbol buttons insert characters such as <code>²</code>, <code>°</code> or <code>-&gt;</code>. The input field always stays below the history. Use <b>View → Overview</b> to show or hide the sidebar.</p>
+<p><b>Classic:</b> Edit inputs directly in the text. <b>Enter</b> calculates the current line; the result appears underneath with an <code>=</code> prefix. Existing result lines are updated. In either view, <b>Shift+Enter</b> inserts a new input line without calculating. In the classic editor, <b>Ctrl+Enter</b> calculates the line without advancing the cursor.</p>
+<pre>20m/s -&gt; km/h</pre>
+<p>Result: <code>72km/h</code>. The tools overview provides more units, constants, functions and existing variables.</p>
+
+<h2><a name="documents"></a>2. Documents and workflow</h2>
+<p>Use <b>New</b>, <b>Open</b> and <b>Save</b> to manage text files (<code>.txt</code>). A document can contain multiple calculations, definitions and comments. Each document tab has its own calculation variables. Both views save the same text format, including visible results.</p>
+<p>After editing earlier lines, use <b>Recalculate All</b> again. Definitions must appear before the calculations that use them. A saved result is text; recalculating updates it from the inputs.</p>
+<p><code>//</code> starts a comment that lasts to the end of the line; <code>/* … */</code> encloses a comment spanning multiple lines.</p>
+
+<h2><a name="syntax"></a>3. Decimal separators and arguments</h2>
+<p>Both comma and point are decimal separators: <code>1,5</code> and <code>1.5</code> represent the same value. Thousands separators are not used: <code>1,234</code> is a decimal value. Scientific notation is supported, for example <code>1e-3</code>.</p>
+<p>A comma can also separate function arguments. <code>max(1,2)</code> compares 1 and 2. <code>max(1,5,2,5)</code> compares the decimal values 1.5 and 2.5. <code>max(1,2,3)</code> is ambiguous and is rejected. A semicolon separates arguments unambiguously:</p>
+<pre>max(1,5;2,25)</pre>
+<p>Result: <code>2,25</code>. Outside parentheses, a semicolon separates consecutive statements:</p>
+<pre>a=1,5;b=2,25;a+b</pre>
+<p>Result: <code>3,75</code>. Use parentheses and explicit multiplication signs when a shorthand expression is unclear.</p>
+
+<p>One expression per line can produce a result. It can be preceded by several assignments. Use separate lines for separate results.</p>
+<p>A space between numbers means multiplication. For example, <code>12 3</code> gives 36. Write <code>sin(pi)</code> with no space after the function name. In <code>2pi^2</code>, π is squared first.</p>
+
+<h2><a name="math"></a>4. Operators and functions</h2>
+<table width="100%" cellpadding="6" cellspacing="0">
+<tr><th>Notation</th><th>Meaning</th></tr>
+<tr><td><code>+ - * /</code></td><td>Addition, subtraction, multiplication, division</td></tr>
+<tr><td><code>^ ² ³ !</code></td><td>Power, square, cube, factorial</td></tr>
+<tr><td><code>(…)</code></td><td>Grouping; <code>2(3+4)</code> gives 14</td></tr>
+<tr><td><code>== != &lt; &lt;= &gt; &gt;=</code></td><td>Comparisons; true is 1, false is 0</td></tr>
+<tr><td><code>mod</code></td><td>Integer remainder, for example <code>6 mod 4</code></td></tr>
+<tr><td><code>&amp; | ^^ ~ &lt;&lt; &gt;&gt;</code></td><td>Bit operations on dimensionless integers</td></tr>
+</table>
+<p><b>Check operator binding:</b> <code>-2^2</code> gives −4, while <code>(-2)^2</code> gives 4. Powers are evaluated from the left: <code>2^3^2</code> gives 64; <code>2^(3^2)</code> gives 512. A factorial after a power applies to its result: <code>2^3!</code> gives 40320. Write <code>2^(3!)</code> to use the factorial as the exponent.</p>
+<p>Common functions include <code>sqrt(x)</code>, <code>abs(x)</code>, <code>exp(x)</code>, <code>ln(x)</code>, <code>log10(x)</code>, <code>log2(x)</code>, <code>min(a;b)</code>, <code>max(a;b)</code>, <code>avg(a;b)</code>, <code>int(x)</code>, <code>floor(x)</code>, <code>ceil(x)</code> and <code>round(x)</code>. <code>root3(27)</code> gives 3; <code>logn(10;100)</code> gives 2.</p>
+<p><code>sin</code>, <code>cos</code> and <code>tan</code> use radians; <code>sin(30°)</code> gives 0.5. <code>pi</code> is the circle constant. Use <code>i</code> for complex numbers: <code>sqrt(-1)</code> gives <code>i</code>, and <code>abs(3+4i)</code> gives 5. <code>re</code>, <code>im</code>, <code>conj</code> and <code>arg</code> return the real part, imaginary part, conjugate and argument.</p>
+
+<h2><a name="units"></a>5. Units and conversions</h2>
+<p>Attach a unit directly to its number: <code>2kg</code>, <code>20m/s</code>, <code>9,81m/s^2</code>. Prefixes such as <code>k</code>, <code>m</code> and <code>µ</code> work with compatible units. Letter case matters in names and units.</p>
+<p><b>Unit suffixes:</b> All units to the right of the slash belong to the denominator. <code>1J/mol*K</code> means <code>1J/(mol*K)</code>. Ordinary numerical arithmetic remains left associative: <code>6/2*3</code> gives 9. Quantities with different dimensions cannot be added; <code>1m+1s</code> is an error.</p>
+<table width="100%" cellpadding="6" cellspacing="0">
+<tr><th>Input</th><th>Result or effect</th></tr>
+<tr><td><code>20m/s -&gt; km/h</code></td><td><code>72km/h</code></td></tr>
+<tr><td><code>1cm -&gt; []</code></td><td><code>0,01m</code>, output in base units</td></tr>
+<tr><td><code>22 -&gt; 4.4</code></td><td><code>5*4.4</code>, expressed as a multiple of the target</td></tr>
+<tr><td><code>1m -&gt; s</code></td><td><code>1s*1m/s</code>; a correction dimension preserves the original value</td></tr>
+</table>
+<p>Define a custom unit with, for example, <code>unitTest=[2m]</code>; <code>3unitTest-&gt;m</code> then gives <code>6m</code>. A prefix followed by a point is a numerical factor: <code>5k.</code> gives 5000.</p>
+
+<p><b>Save custom units:</b> Open <b>Tools → Custom units …</b> or the matching button under <b>Overview → Units</b>. Enter a symbol and the value of one unit, for example <code>smoot</code> with the definition <code>1,7018m</code>. A name is optional. Once added, the unit is available in all documents and remains available after restarting the app. Symbols already in use and invalid definitions are rejected. Units defined through text input still belong to the individual document.</p>
+
+<p>Unit suffixes take integer exponents. To use a fractional power, enclose the quantity in parentheses, for example <code>(4m)^0.5</code>.</p>
+<p>Temperatures in °C and °F are converted to kelvin before arithmetic. <code>10°C-5°C</code> gives <code>5K</code>. Use <code>293.15K-&gt;°C</code> to obtain <code>20°C</code>.</p>
+<p>Use <code>zz@k=[]</code> to define a base unit with the preferred prefix k. <code>zz=</code> removes the definition from the document. If a variable has the same name as a unit, the variable is removed first.</p>
+
+<h2><a name="variables"></a>6. Variables, constants and custom functions</h2>
+<pre>mass=2kg
+speed=3m/s
+mass*speed^2/2</pre>
+<p>The last line gives <code>9J</code>. Assignments store values and need no separate result line. <code>#</code> refers to the last displayed calculation result. A conversion does not change its physical value.</p>
+<pre>square(x)=x^2
+square(3)</pre>
+<p>Result: 9. Functions can have multiple parameters, for example <code>energy(mass;speed)=mass*speed^2/2</code>. <code>x=</code> removes the variable <code>x</code>; <code>square(0)=</code> removes the function with one parameter. Define constants with <code>name:=value</code> and read them with a trailing underscore, for example <code>gn_</code> for the stored standard acceleration of gravity.</p>
+<p>Choose descriptive names that are not unit symbols. This avoids conflicts between a variable and a unit such as <code>m</code>.</p>
+
+<h2><a name="lists"></a>7. List calculations</h2>
+<p>An operator at the end of a line starts a list. Enter the following values on separate lines:</p>
+<pre>12+
+4
+3
+5</pre>
+<p><b>An empty input line completes the list</b>; the result is 24. In the modern input field, press Enter again with the field empty after calculating the last value. Comments do not complete a list. <code>-</code>, <code>*</code> and <code>/</code> also work as list operations.</p>
+
+<h2><a name="bases"></a>8. Other number bases</h2>
+<p>A suffix specifies the base: <code>FF_h</code> is 255, <code>101_b</code> is 5 and <code>77_o</code> is 63. Instead of <code>h</code>, <code>b</code> or <code>o</code>, you can specify any base from 2 to 36. Fractional digits are supported. <code>255-&gt;_h</code> produces <code>ff_h</code>; <code>1,5-&gt;_2</code> produces <code>1,1_2</code>. The integer forms <code>0xFF</code>, <code>0b101</code> and <code>0o77</code> are also available.</p>
+
+<h2><a name="plots"></a>9. Plots</h2>
+<p>The plot dialog guides you through the expression, variable, start, end and sampling options. It creates an input for you to calculate. The resulting datasets appear in the plot window, where you can adjust the display, axes and export options.</p>
+<pre>data([x^2];x;-2;2;1)
+datalog([x];x;1;100;2)</pre>
+<p><code>data</code> uses a <b>linear step size</b>: the first example samples X at −2, −1, 0, 1, 2. For <code>datalog</code>, the last argument is the <b>number of logarithmic intervals</b>: the second example samples X at 1, 10, 100. Omitting the last argument uses 1000 intervals. Logarithmic bounds must be positive. The step size must be positive and the interval count must be a positive integer; the end must not precede the start.</p>
+
+<p>Open plots using <b>Calculation → Plot…</b>. Plot options control curves, four axes, legend, title, major and minor grids, and markers. Each curve can use its own horizontal and vertical axis. Axis ranges can be automatic or manual, logarithmic, and reversed.</p>
+<p>Logarithmic axes require positive values. Zooming and exporting do not modify the calculated datasets. Export dimensions and resolution control the output file; document numbers remain unchanged.</p>
+<h2><a name="latex"></a>LaTeX export</h2>
+<p>Choose <b>File → Export LaTeX…</b> to open the editable code preview. It includes the inputs and existing results from the current document. Exporting does not recalculate or modify your document.</p>
+<p>Copy the code or save it as a <code>.tex</code> file. Choose a formula snippet for an existing document or a complete LaTeX document. Compile a complete document with a Unicode-capable LaTeX compiler such as LuaLaTeX or XeLaTeX.</p>
+
+<h2><a name="settings"></a>10. Language and output</h2>
+<p>Choose German or English under <b>Settings → Language</b>. German is the default. Changing the interface language does not change function names or calculation syntax.</p>
+<p>Number output can <b>automatically</b> follow the decimal separator in the last entered decimal number, or always use a comma or point. Both remain valid in input. Further output options control the displayed digits, number format, fractions, units and prefixes. The selected number of digits controls the display; results may appear rounded.</p>
+<p>If an error appears, check the marked position, parentheses, argument separators and dimensions. Correct the input and calculate it again.</p>
+
+<h2><a name="credits"></a>11. Credits and licences</h2>
+<p><b>Help → Credits</b> lists authors, contributors, included libraries and complete licence texts. It also acknowledges the work of Christian Schirm and Alexander Rössler.</p>
+<p><a href="#start">Back to the beginning</a></p>
+</body>
+</html>
+

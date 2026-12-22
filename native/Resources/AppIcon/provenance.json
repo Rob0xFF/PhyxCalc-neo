@@ -1,0 +1,17 @@
+{
+  "selected": "PhyxCalc neo light icon v3: cooler gray background for sheet contrast",
+  "date": "2026-10-31",
+  "master": "PhyxCalcNeo-master.png",
+  "master_sha256": "e012caffc69fbf0add946d31e4f11e01ce19c2d2db57468a1f7a71388e953155",
+  "reference_master_sha256": "0ecda2c72793212eb935f1705bcf8867fa51fdd3fabe2e40b57d6ea0baa43b63",
+  "method": "Built-in image_gen background edit of the previously selected light master; native/generate-icons.swift platform export.",
+  "previous_light_version": {
+    "selected": "PhyxCalc neo Icon v2, Variante 1: Rechner mit Blatt",
+    "approved": "2026-10-30",
+    "master": "PhyxCalcNeo-master.png",
+    "master_sha256": "0ecda2c72793212eb935f1705bcf8867fa51fdd3fabe2e40b57d6ea0baa43b63",
+    "method": "Built-in image_gen; selected existing v2 artwork. Deterministic platform export with native/generate-icons.swift.",
+    "license": "Distributed with PhyxCalc neo under GPL-3.0-or-later."
+  },
+  "license": "Distributed with PhyxCalc neo under GPL-3.0-or-later."
+}

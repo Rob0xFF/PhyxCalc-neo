@@ -1,0 +1,36 @@
+{
+  "version": "2.3.0",
+  "module": "PhyxCalcNeoMobile",
+  "appSources": [
+    "native/iOS/App/NeoMobileUICheck.swift",
+    "native/iOS/App/PhyxCalcNeoMobileApp.swift",
+    "native/iOS/Shared/NeoModel.swift",
+    "native/iOS/Shared/NeoStore.swift",
+    "native/iOS/UI/NeoEditor.swift",
+    "native/iOS/UI/NeoLatexView.swift",
+    "native/iOS/UI/NeoMainView.swift",
+    "native/iOS/UI/NeoMobilePlotSheet.swift",
+    "native/iOS/UI/NeoPanels.swift",
+    "native/iOS/UI/NeoPlotView.swift",
+    "native/App/NativeLatexFormatter.swift"
+  ],
+  "engineSources": [
+    "native/Engine/Core/phyxcalculator.cpp",
+    "native/Engine/Core/phyxcompoundunit.cpp",
+    "native/Engine/Core/phyxunit.cpp",
+    "native/Engine/Core/phyxunitsystem.cpp",
+    "native/Engine/Core/phyxvariable.cpp",
+    "native/Engine/Core/phyxvariablemanager.cpp",
+    "native/Engine/Core/qearleyparser.cpp",
+    "native/Engine/Compat/NativeSupport.cpp",
+    "native/Engine/Compat/json.mm",
+    "native/Engine/PhyxEngine.cpp"
+  ],
+  "testSources": [
+    "native/iOS/Tests/NeoModelTests.swift"
+  ],
+  "uiTestSources": [
+    "native/iOS/UITests/NeoMobileUITests.swift"
+  ],
+  "engineFingerprint": "4f6b05544ddb366924c99b34f17323bcd5ae8c0fd7b5423026ed99d8c13101ba"
+}

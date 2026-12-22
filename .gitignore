@@ -1,0 +1,47 @@
+# Machine-specific Xcode state, signing and credentials
+.DS_Store
+._*
+xcuserdata/
+*.xcuserstate
+*.xcresult/
+*.xcarchive/
+DerivedData/
+Local.xcconfig
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.cer
+*.key
+*.pem
+.env
+.env.*
+*.user
+*.user.*
+# Local builds and test runs
+/build*/
+/dist/
+native/build*/
+native/dist/
+*.app/
+*.dSYM/
+*.ipa
+*.zip
+*.bundle
+*.o
+*.a
+*.log
+*.tmp
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.vscode/
+.idea/
+.codex/
+.agents/
+# Local source material and working documents
+/Archiv/
+/archive/
+/work/
+/outputs/

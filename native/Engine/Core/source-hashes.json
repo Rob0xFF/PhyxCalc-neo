@@ -1,0 +1,23 @@
+{
+  "phyxcalculator.cpp": "380a32761eb762ab9fb3fe7e6508597cf358b35ab5229d5a58bcd1d34432b590",
+  "phyxcalculator.h": "d3de487310becf677b68aa5dea8ab5ffbb7b16de72fe491cd01349eee5a683b1",
+  "phyxunit.cpp": "176881c89dbb96b5b9d9478c6fefe85d065af329d2f8e13a66fee765f8a22f99",
+  "phyxunit.h": "7cc2b66b857a98a76294439334f485d34352fc7c97d8f01ec5dde1bf3359cb95",
+  "phyxcompoundunit.cpp": "aa252857de474897e457a0fd30c01b006ec873e912adc0545fbaa5dc7a124ff2",
+  "phyxcompoundunit.h": "6abd1dc8c4b486eb2835c7489424917d457645a4db3c16b2d7d32115767ad7e4",
+  "phyxunitsystem.cpp": "7dd661d79822a57bd3ce6a284ea800c8c1f6653d0ef7b2e21a4df1937d48cd1a",
+  "phyxunitsystem.h": "353852c76ea8da8e5985609e4cbc329f70dc043c57bbd94d055eab47ed41e3c8",
+  "phyxvariable.cpp": "749a714b54fd370157b9b4ca5004a231588920256aeb426ff9d2386ffbe2ad32",
+  "phyxvariable.h": "425410dbd45bcab2d16f66f557c1e61dab9c34c108a61eaa050cbf9aecd8a44e",
+  "phyxvariablemanager.cpp": "96cd6f5fefa8ae3f9c82675ffb0813c779e89ef3b94deee78cd3e45c50fdc784",
+  "phyxvariablemanager.h": "7dc589ce90536ed4bdc9cda0241023698350107ef57245d8f69187f4049f985a",
+  "qearleyparser.cpp": "33b941e54cd1cc3e31b578246c95e38f39a5d3f625693a8cc0d7245cd7d25f78",
+  "qearleyparser.h": "082f6ba3bf62ac8c17492862d42b1207da9c4705d90740705c52df1b7b23858d",
+  "phynumeric.h": "b2c931e8faa8ace54aba809e904d0900a0b30d2d0888ae45dce63cedb8e9b33d",
+  "global.h": "71dc476f6293fabea58efdc18826c71a4cfa5514aaedde21f4479d0d30b0eaed",
+  "settings/grammar.txt": "9a7a2f0752855f6041c4e9795ce4d9d7888cbcf3a2ba1b799561e7d1855466d2",
+  "settings/definitions.txt": "8df4cbca7f6862027e718a491f1baafa2648e0626c96e1dfbfb78dc55705c31a",
+  "settings/symbols.txt": "512bc87d7589af37250bb6dab68560dde2ed6392bfe7721d60fce8de956c650d",
+  "l10n/phyxcalc_de.ts": "a04dcd93ba0c1b57f0408e4242603c25d1e517c6e420e0bc7a737c0c18f651a5",
+  "l10n/phyxcalc_en.ts": "fb1efac4a4d1bbad78edf7ed553fa11e3ae5d08820ddf758b4c9f6c6e26e698e"
+}

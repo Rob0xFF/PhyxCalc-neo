@@ -1,0 +1,9 @@
+// Copy to Local.xcconfig; keep personal settings out of source archives.
+// Xcode > Settings > Accounts / target > Signing & Capabilities:
+// DEVELOPMENT_TEAM = YOUR_TEAM_ID
+// A unique identifier may be required for your Personal Team.
+// PHYX_BUNDLE_IDENTIFIER = de.example.phyxcalc.neo.mobile
+// Intel/Homebrew or a separate Boost header installation:
+// BOOST_HEADER_ROOT = /usr/local/opt/boost/include
+// Optional: directory containing unicode/ for the target's Apple ICU headers.
+// ICU_HEADER_ROOT = /absolute/path/to/apple-icu-headers

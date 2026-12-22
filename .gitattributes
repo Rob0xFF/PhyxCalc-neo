@@ -1,0 +1,6 @@
+# Byte-stable checkout for files covered by the engine's hash manifest.
+* -text
+*.png binary
+*.icns binary
+native/Engine/Core/** linguist-generated=true
+native/iOS/Project/** linguist-generated=true

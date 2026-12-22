@@ -1,0 +1,8 @@
+{
+  "variant": "Dark appearance for PhyxCalc neo calculator and sheet",
+  "date": "2026-10-30",
+  "master": "PhyxCalcNeo-dark-master.png",
+  "reference": "PhyxCalcNeo-master.png",
+  "method": "Built-in image_gen edit of the existing light master; deterministic platform export with native/generate-icons.swift.",
+  "license": "Distributed with PhyxCalc neo under GPL-3.0-or-later."
+}
