@@ -1,0 +1,10 @@
+distance=36km
+ride=1.5h
+distance/ride->km/h
+=24km/h
+rest=30min
+total=ride+rest
+total->min
+=120min
+distance/total->km/h
+=18km/h

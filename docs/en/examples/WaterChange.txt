@@ -1,0 +1,15 @@
+// How much water does the tank hold?
+area=80cm*35cm
+height=40cm
+volume=area*height
+volume->l
+=112l
+// How long does it take to fill?
+flow=8l/min
+volume/flow->min
+=14min
+// Replace a quarter of the water
+volume/4->l
+=28l
+(volume/4)/flow->min
+=3.5min

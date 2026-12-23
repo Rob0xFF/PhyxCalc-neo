@@ -1,8 +1,12 @@
 <img src="native/Resources/AppIcon/PhyxCalcNeo-macOS-1024.png" alt="" width="92" align="right">
 
+**Deutsch** · [English](README_EN.md)
+
 # PhyxCalc neo
 
-PhyxCalc neo ist ein wissenschaftlicher Taschenrechner für **Mac, iPhone und iPad**. Du schreibst deine Rechnung wie eine Notiz und gibst die Einheiten gleich mit an. Beim Speichern bleiben Formeln, Zwischenergebnisse und Kommentare zusammen in einer Textdatei.
+PhyxCalc neo basiert auf [Christian Schirms Originalprojekt PhyxCalc](https://sites.google.com/site/xschirm/projekte/home) und der [C++-Umsetzung von Alexander Rössler](https://github.com/machinekoder/PhyxCalc).
+
+Mit diesem wissenschaftlichen Taschenrechner für **Mac, iPhone und iPad** schreibst du deine Rechnung wie eine Notiz. Die Einheiten stehen direkt hinter den Zahlen. Beim Speichern bleiben Formeln, Zwischenergebnisse und Kommentare zusammen in einer Textdatei.
 
 Gib `2,4m+35cm->cm` ein und wähle **Berechnen**. PhyxCalc addiert Meter und Zentimeter und zeigt **275 cm** an. Mit `->` bestimmst du die Einheit des Ergebnisses. Schreibst du am Ende `->m`, bekommst du **2,75 m**.
 
@@ -133,6 +137,8 @@ Die Mac-App verwendet AppKit, die Universal-App für iPhone und iPad SwiftUI und
 
 ## Mitwirkende und Lizenz
 
-PhyxCalc neo basiert auf [PhyxCalc von Christian Schirm](https://sites.google.com/site/xschirm/projekte/home) und der [C++-Umsetzung von Alexander Rössler](https://github.com/machinekoder/PhyxCalc). Rob0xFF entwickelt PhyxCalc neo und nutzt dabei **OpenAI Codex** als Programmierassistenten.
+Rob0xFF entwickelt PhyxCalc neo und nutzt dabei **OpenAI Codex** als Programmierassistenten.
 
 Du darfst die Software unter der [GNU GPL Version 3 oder einer späteren Version](LICENSE) weitergeben und ändern. Sie wird ohne Gewährleistung bereitgestellt. [Urheber- und Komponentenhinweise](NOTICE.md)
+
+**Deutsch** · [English](README_EN.md)

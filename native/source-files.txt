@@ -5,6 +5,7 @@ CONTRIBUTING.md
 LICENSE
 NOTICE.md
 README.md
+README_EN.md
 docs/Classic.png
 docs/Diagramm-dunkel.png
 docs/Diagramm.png
@@ -12,6 +13,15 @@ docs/Kompatibilitaet.md
 docs/beispiele/Bewegungsenergie.txt
 docs/beispiele/Radtour.txt
 docs/beispiele/Wasserwechsel.txt
+docs/en/Classic.png
+docs/en/Plot-dark.png
+docs/en/Plot.png
+docs/en/examples/BikeRide.txt
+docs/en/examples/KineticEnergy.txt
+docs/en/examples/WaterChange.txt
+docs/en/iPhone.png
+docs/en/macOS-dark.png
+docs/en/macOS.png
 docs/iPhone.png
 docs/macOS-dunkel.png
 docs/macOS.png
