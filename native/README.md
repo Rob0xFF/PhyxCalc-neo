@@ -12,7 +12,7 @@ export BOOST_INCLUDEPATH=/opt/homebrew/opt/boost/include
 python3 native/build-native.py
 ```
 
-Die Ausgabe liegt unter `native/dist/`. Das Skript kontrolliert die erzeugten Quellen, baut den C++-Kern und die Swift-Oberfläche, legt die Hilfe und die Lizenztexte bei und führt einen Starttest mit eigenen Testeinstellungen aus. Die Signatur ist für lokale Tests gedacht. Es erfolgt keine Übertragung an Apple.
+Die Ausgabe liegt unter `native/dist/`. Das Skript kontrolliert die erzeugten Quellen, baut den C++-Kern und die Swift-Oberfläche, legt die Hilfe und die Lizenztexte bei und führt einen Starttest mit eigenen Testeinstellungen aus. Es erfolgt keine Übertragung an Apple.
 
 Die folgenden Befehle prüfen das App-Paket und starten die Oberflächentests. Die Tests öffnen Fenster. Ihre Einstellungen und Bildschirmaufnahmen werden getrennt von deinen Dokumenten gespeichert.
 
