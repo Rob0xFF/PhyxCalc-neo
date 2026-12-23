@@ -1,0 +1,6 @@
+energie(masse;tempo)=masse*tempo^2/2
+energie(80kg;18km/h)->J
+=1000J
+energie(80kg;36km/h)->J
+=4000J
+data([energie(80kg;x*1km/h)];x;0;36;1)

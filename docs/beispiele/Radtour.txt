@@ -1,0 +1,10 @@
+strecke=36km
+fahrzeit=1,5h
+strecke/fahrzeit->km/h
+=24km/h
+pause=30min
+gesamt=fahrzeit+pause
+gesamt->min
+=120min
+strecke/gesamt->km/h
+=18km/h

@@ -1,0 +1,15 @@
+// Wie viel Wasser passt ins Aquarium?
+flaeche=80cm*35cm
+hoehe=40cm
+volumen=flaeche*hoehe
+volumen->l
+=112l
+// Wie lange dauert das Füllen?
+zufluss=8l/min
+volumen/zufluss->min
+=14min
+// Ein Viertel des Wassers wechseln
+volumen/4->l
+=28l
+(volumen/4)/zufluss->min
+=3,5min

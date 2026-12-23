@@ -5,7 +5,15 @@ CONTRIBUTING.md
 LICENSE
 NOTICE.md
 README.md
+docs/Classic.png
+docs/Diagramm-dunkel.png
+docs/Diagramm.png
 docs/Kompatibilitaet.md
+docs/beispiele/Bewegungsenergie.txt
+docs/beispiele/Radtour.txt
+docs/beispiele/Wasserwechsel.txt
+docs/iPhone.png
+docs/macOS-dunkel.png
 docs/macOS.png
 global.h
 l10n/phyxcalc_de.ts
