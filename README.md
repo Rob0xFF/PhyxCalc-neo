@@ -4,7 +4,7 @@
 
 # PhyxCalc neo
 
-PhyxCalc neo basiert auf [Christian Schirms Originalprojekt PhyxCalc](https://sites.google.com/site/xschirm/projekte/home) und der [C++-Umsetzung von Alexander Rössler](https://github.com/machinekoder/PhyxCalc).
+PhyxCalc neo basiert auf [Christian Schirms Originalprojekt PhyxCalc](https://sites.google.com/site/xschirm/projekte/home) und der [C++-Umsetzung von Alexander Poss](https://github.com/machinekoder/PhyxCalc).
 
 Mit diesem wissenschaftlichen Taschenrechner für **Mac, iPhone und iPad** schreibst du deine Rechnung wie eine Notiz. Die Einheiten stehen direkt hinter den Zahlen. Beim Speichern bleiben Formeln, Zwischenergebnisse und Kommentare zusammen in einer Textdatei.
 

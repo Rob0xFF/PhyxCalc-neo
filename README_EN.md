@@ -4,7 +4,7 @@
 
 # PhyxCalc neo
 
-PhyxCalc neo builds on [Christian Schirm’s original PhyxCalc](https://sites.google.com/site/xschirm/projekte/home) and [Alexander Rössler’s C++ implementation](https://github.com/machinekoder/PhyxCalc).
+PhyxCalc neo builds on [Christian Schirm’s original PhyxCalc](https://sites.google.com/site/xschirm/projekte/home) and the [C++ implementation by Alexander Poss](https://github.com/machinekoder/PhyxCalc).
 
 On **Mac, iPhone and iPad**, PhyxCalc neo works like a notebook with a built-in scientific calculator. Write the units right next to the numbers. When you save your work, your formulas, intermediate results and notes stay together in a plain text file.
 
